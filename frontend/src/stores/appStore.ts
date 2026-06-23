@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
 interface AppState {
   // 当前项目
@@ -13,12 +14,20 @@ interface AppState {
   clearToast: () => void
 }
 
-export const useAppStore = create<AppState>((set) => ({
-  currentProjectId: null,
-  setCurrentProject: (id) => set({ currentProjectId: id }),
-  currentChapterId: null,
-  setCurrentChapter: (id) => set({ currentChapterId: id }),
-  toast: null,
-  showToast: (type, message) => set({ toast: { type, message } }),
-  clearToast: () => set({ toast: null }),
-}))
+export const useAppStore = create<AppState>()(
+  persist(
+    (set) => ({
+      currentProjectId: null,
+      setCurrentProject: (id) => set({ currentProjectId: id, currentChapterId: null }),
+      currentChapterId: null,
+      setCurrentChapter: (id) => set({ currentChapterId: id }),
+      toast: null,
+      showToast: (type, message) => set({ toast: { type, message } }),
+      clearToast: () => set({ toast: null }),
+    }),
+    {
+      name: 'novel-app-store',
+      partialize: (s) => ({ currentProjectId: s.currentProjectId, currentChapterId: s.currentChapterId }),
+    }
+  )
+)
