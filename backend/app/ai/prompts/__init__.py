@@ -1,0 +1,18 @@
+"""Prompt 模板入口。"""
+from app.ai.prompts.templates import (
+    CHAPTER_OUTLINE_PROMPT,
+    CHAPTER_PROMPT,
+    INSPIRATION_PROMPT,
+    OUTLINE_PROMPT,
+    STATE_EXTRACT_PROMPT,
+    VOLUME_PROMPT,
+)
+
+__all__ = [
+    "INSPIRATION_PROMPT",
+    "OUTLINE_PROMPT",
+    "VOLUME_PROMPT",
+    "CHAPTER_OUTLINE_PROMPT",
+    "CHAPTER_PROMPT",
+    "STATE_EXTRACT_PROMPT",
+]
