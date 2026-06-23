@@ -1,0 +1,52 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+.env
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== Node =====
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.npm
+.pnpm-store/
+
+# ===== 数据库 =====
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backend/data/
+
+# ===== IDE =====
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== 日志与临时 =====
+*.log
+logs/
+tmp/
+*.tmp
+
+# ===== 构建产物 =====
+frontend/dist/
+backend/app/static/dist/
